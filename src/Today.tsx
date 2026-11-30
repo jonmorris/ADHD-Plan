@@ -30,6 +30,8 @@ import { TaskForm } from './TaskForm'
 export type DroppedGroups = Record<string, { group: string; ids: string[] }[]>
 
 type Props = {
+  // Focus shows just the day's reminders and priorities, for doing; Plan shows everything, for planning
+  view: 'focus' | 'plan'
   tasks: Task[]
   plans: Plan[]
   savePlans: (plans: Plan[]) => void
@@ -163,6 +165,7 @@ function dayLabel(date: string, today: string) {
 }
 
 export function Today({
+  view,
   tasks,
   plans,
   savePlans,
@@ -548,18 +551,20 @@ export function Today({
         )}
       </p>
 
-      <div class="list-tools">
-        {!reordering && (
-          <button class="primary add" onClick={addTask}>
-            + Add task
-          </button>
-        )}
-        {due.length > 1 && (
-          <button class={reordering ? 'primary' : ''} onClick={() => setReordering(!reordering)}>
-            {reordering ? 'Done' : 'Reorder'}
-          </button>
-        )}
-      </div>
+      {view === 'plan' && (
+        <div class="list-tools">
+          {!reordering && (
+            <button class="primary add" onClick={addTask}>
+              + Add task
+            </button>
+          )}
+          {due.length > 1 && (
+            <button class={reordering ? 'primary' : ''} onClick={() => setReordering(!reordering)}>
+              {reordering ? 'Done' : 'Reorder'}
+            </button>
+          )}
+        </div>
+      )}
 
       <section class="reminders">
         <div class="group-head">
@@ -640,14 +645,15 @@ export function Today({
           )}
           {focusTasks.length === 0 && (
             <p class="reminders-empty">
-              {top3 ? 'Press and hold a task to make it a priority.' : 'Press and hold a task to do it next.'}
+              Press and hold a task{view === 'focus' && ' in Plan'}
+              {top3 ? ' to make it a priority.' : ' to do it next.'}
             </p>
           )}
           <ul class="tasks">{focusTasks.map((t, i) => taskRow(t, i, focusTasks, false))}</ul>
         </div>
       </section>
 
-      {due.length === 0 && (
+      {view === 'plan' && due.length === 0 && (
         <p class="empty">
           {date === today
             ? 'Nothing on today. Add a task to get started.'
@@ -657,7 +663,7 @@ export function Today({
         </p>
       )}
 
-      {daySections.map((section) => {
+      {view === 'plan' && daySections.map((section) => {
         const g = namedSections.indexOf(section)
         // Tasks with no group get a "Tasks" heading so they don't look like part of Priorities
         const collapseKey = section.group || UNGROUPED
@@ -738,7 +744,7 @@ export function Today({
         )
       })}
 
-      {droppedToday.length > 0 && (
+      {view === 'plan' && droppedToday.length > 0 && (
         <section class="tray">
           <div class="group-head">
             <h2>

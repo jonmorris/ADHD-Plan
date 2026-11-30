@@ -104,3 +104,13 @@ on first load, since they've been seeing them all along.
 Decisions are indexed one line each in DECISION-LOG.md. Pending entries are separate files in
 `docs/decision-log/` because rows appended to the end of one table by parallel branches always conflict;
 they are folded into the table on main.
+
+## Focus, Plan, Manage
+
+The owner split the app by purpose (30 November): **Focus** is for doing, **Plan** for planning and adding,
+**Manage** for the plans themselves and the app's settings. Focus is new and the app opens on it: it shows
+only the day's reminders and priorities (or Do next), and they work just as they do in Plan; there's no Add
+or Reorder there, and a task becomes a priority by holding it in Plan. Plan is the old Today, unchanged, so
+nothing was taken away. Account folded into Manage: the dashboard on top, then the Backlog and plans, then
+settings, Export backup and the version. Export backup now includes the settings (tracking, focus, backlog,
+collapsed groups, theme, accent), so a backup describes the whole app.

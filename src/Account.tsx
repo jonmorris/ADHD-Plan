@@ -1,6 +1,4 @@
-import { useState } from 'preact/hooks'
-import { Analytics, Cash, DayChart, Stats, WeeklyBonuses } from './Analytics'
-import { useBack } from './back'
+import { Cash, DayChart, Stats, WeeklyBonuses } from './Analytics'
 import type { CashOut, Tracking } from './money'
 import type { Plan } from './plans'
 import type { Focus } from './priorities'
@@ -51,31 +49,10 @@ function Choice<T extends string>({ label, options, value, save }: { label: stri
   )
 }
 
-export function Account(props: Props) {
-  const { tracking, saveTracking, focus, saveFocus, theme, saveTheme, accent, saveAccent } = props
-  const [full, setFull] = useState(false)
-  useBack(full, () => setFull(false))
-
-  function openFull() {
-    setFull(true)
-    window.scrollTo(0, 0)
-  }
-
-  if (full) {
-    return (
-      <article class="page">
-        <div class="page-bar">
-          <button onClick={() => setFull(false)}>‹ Account</button>
-        </div>
-        <Analytics {...props} />
-      </article>
-    )
-  }
-
+// The top of Manage: the last week at a glance, with a way into the full analytics
+export function Dashboard(props: Props & { onViewAll: () => void }) {
   return (
     <>
-      <h1>Account</h1>
-
       <section>
         <h2>Last 7 days</h2>
         <Stats {...props} days={7} />
@@ -83,10 +60,17 @@ export function Account(props: Props) {
       <DayChart {...props} days={7} />
       <WeeklyBonuses {...props} />
       <Cash {...props} />
-      <button class="view-more" onClick={openFull}>
+      <button class="view-more" onClick={props.onViewAll}>
         View all analytics ›
       </button>
+    </>
+  )
+}
 
+// The foot of Manage: the app's options
+export function Settings({ tracking, saveTracking, focus, saveFocus, theme, saveTheme, accent, saveAccent }: Props) {
+  return (
+    <>
       <section>
         <h2>Settings</h2>
         <Choice label="Track" options={{ count: 'Count', dollars: 'Dollars' }} value={tracking} save={saveTracking} />

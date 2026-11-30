@@ -10,8 +10,8 @@ const STEPS: [string, string?][] = [
   ['Add a task of your own with + Add task'],
   ['Make a plan in Manage for a routine you repeat', 'Daily, weekly, or a one-off project like this one'],
   ['Hold this list’s heading to drop it for the day', 'Restore it from Dropped today at the bottom'],
-  ['Pick a theme and accent colour in Account'],
-  ['Export a backup from Account', 'Your data lives only on this device'],
+  ['Pick a theme and accent colour in Manage'],
+  ['Export a backup from Manage', 'Your data lives only on this device'],
 ]
 
 export function onboardingPlan(today: string): Plan {

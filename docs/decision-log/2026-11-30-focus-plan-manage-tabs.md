@@ -1,0 +1,1 @@
+| 2026-11-30 | Design | Three tabs by purpose: Focus (doing: reminders and priorities, the app opens here), Plan (the old Today), Manage (plans, backlog, dashboard, settings, backup; Account folded in); Export backup includes settings | DECISIONS.md → Focus, Plan, Manage |
