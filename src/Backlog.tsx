@@ -64,7 +64,7 @@ export function BacklogPage({ tasks, saveTasks, order, saveOrder, backlog, saveB
         <button onClick={onClose}>‹ Manage</button>
       </div>
       <h1>Backlog</h1>
-      <p>Your own one-off tasks. With a limit on, Today shows only the first few; the next moves up the day after you finish one.</p>
+      <p>Your own one-off tasks. With a limit on, Plan shows only the first few; the next moves up the day after you finish one.</p>
       <div class="plan-settings">
         <label class="check-field">
           <input type="checkbox" checked={!backlog.noDrop} onChange={(e) => saveBacklog({ ...backlog, noDrop: !e.currentTarget.checked || undefined })} />
@@ -76,8 +76,8 @@ export function BacklogPage({ tasks, saveTasks, order, saveOrder, backlog, saveB
         <label class="check-field">
           <input type="checkbox" checked={backlog.on} onChange={(e) => saveBacklog({ ...backlog, on: e.currentTarget.checked })} />
           <span>
-            Limit tasks on Today
-            <small>The rest wait here, hidden from Today</small>
+            Limit tasks in Plan
+            <small>The rest wait here, hidden from Plan</small>
           </span>
         </label>
         {backlog.on && (
@@ -115,7 +115,7 @@ export function BacklogPage({ tasks, saveTasks, order, saveOrder, backlog, saveB
             <button class="plan-item" disabled={reordering} onClick={() => setEditing(t)}>
               <span class="name">{t.title}</span>
               <span class="detail">
-                {i < onToday ? 'On Today' : 'Waiting'}
+                {i < onToday ? 'In Plan' : 'Waiting'}
                 {t.priority && ` · ${PRIORITY_LABELS[t.priority]} priority`}
               </span>
               {t.notes && <span class="detail">{t.notes}</span>}

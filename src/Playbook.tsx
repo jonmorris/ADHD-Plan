@@ -22,6 +22,8 @@ import { TaskForm } from './TaskForm'
 import { byPriority, describeRepeat, doneOn, PRIORITY_LABELS, type Log, type Task } from './tasks'
 
 type Props = {
+  top: preact.ComponentChildren // above the plans on the main page (the dashboard)
+  bottom: preact.ComponentChildren // below them (settings and backup)
   plans: Plan[]
   savePlans: (plans: Plan[]) => void
   order: string[]
@@ -35,7 +37,7 @@ type Props = {
   today: string
 }
 
-export function Playbook({ plans, savePlans, order, saveOrder, tracking, backlog, saveBacklog, tasks, log, saveTasks, today }: Props) {
+export function Playbook({ top, bottom, plans, savePlans, order, saveOrder, tracking, backlog, saveBacklog, tasks, log, saveTasks, today }: Props) {
   const showDollars = tracking === 'dollars'
   const [openPlanId, setOpenPlanId] = useState<string>()
   const [planDraft, setPlanDraft] = useState<Plan>()
@@ -130,7 +132,7 @@ export function Playbook({ plans, savePlans, order, saveOrder, tracking, backlog
           />
           <span>
             Sequential
-            <small>Show its tasks on Today one at a time, in order. The next appears once you tick or ✕ the one before.</small>
+            <small>Show its tasks in Plan one at a time, in order. The next appears once you tick or ✕ the one before.</small>
           </span>
         </label>
         {!plan.project && (
@@ -142,7 +144,7 @@ export function Playbook({ plans, savePlans, order, saveOrder, tracking, backlog
           />
           <span>
             Deferrable
-            <small>Its repeating tasks get the → button on Today to push them to the next day. A deferred task doesn't count as done or not done.</small>
+            <small>Its repeating tasks get the → button in Plan to push them to the next day. A deferred task doesn't count as done or not done.</small>
           </span>
         </label>
         )}
@@ -408,6 +410,7 @@ export function Playbook({ plans, savePlans, order, saveOrder, tracking, backlog
   return (
     <>
       <h1>Manage</h1>
+      {top}
 
       <button
         class="primary add"
@@ -423,7 +426,7 @@ export function Playbook({ plans, savePlans, order, saveOrder, tracking, backlog
             <span class="name">Backlog</span>
             <span class="detail">
               {waitingCount} of your own one-off task{waitingCount === 1 ? '' : 's'}
-              {backlog.on && ` · ${backlog.limit} at a time on Today`}
+              {backlog.on && ` · ${backlog.limit} at a time in Plan`}
             </span>
           </button>
         </li>
@@ -437,7 +440,7 @@ export function Playbook({ plans, savePlans, order, saveOrder, tracking, backlog
           </li>
         ))}
       </ul>
-
+      {bottom}
     </>
   )
 }

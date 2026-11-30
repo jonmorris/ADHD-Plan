@@ -102,6 +102,10 @@ added as the alternative (8 November), then **Unlimited** joined them, and unfin
 anyway (22 November). The same day, an optional **backlog** capped how many of your own one-off tasks
 Today shows: the rest wait in Manage, in order, and the next moves up the day after one is done. The highlight takes its colour from the chosen accent.
 
+On 30 November the tabs were rearranged by purpose: a new **Focus** tab, where the app opens, shows only
+the day's reminders and priorities, for doing; **Plan** (the old Today) is for planning and adding; and
+**Manage** gathers the plans, the backlog, the dashboard and the settings.
+
 ## 7. Designing for a phone, used in passing
 
 *Core for a design audience, otherwise Optional. Evidence: [ ] a short screen recording: tap a task, the
@@ -121,7 +125,7 @@ Decisions shaped by one-handed, glanceable use:
 
 ## 8. Engineering: offline, local, always current
 
-*Optional [engineering audience]. Evidence: [ ] the CI workflow; [ ] the Version line on the Account tab.*
+*Optional [engineering audience]. Evidence: [ ] the CI workflow; [ ] the Version line on the Manage tab.*
 
 The app is a PWA with all data on the device (IndexedDB) and an export for backups, so it works offline and
 needs no account. Every pull request runs the tests and a production build; main deploys itself to GitHub
@@ -188,3 +192,4 @@ stood in for checking on the device.
 | 2026-11-22 | 6. Focus | Routine-plan tasks no longer carry over as priorities |
 | 2026-11-22 | 6. Focus | Backlog limit for your own one-off tasks |
 | 2026-11-23 | 4. Plans | Ticked project tasks clear the next day |
+| 2026-11-30 | 6. Focus | Focus, Plan and Manage tabs |

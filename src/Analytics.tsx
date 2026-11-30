@@ -162,7 +162,7 @@ export function Cash({ tasks, plans, log, today, cashOuts, saveCashOuts, history
   )
 }
 
-// The full analytics view, opened from the Account dashboard
+// The full analytics view, opened from the dashboard in Manage
 export function Analytics(props: CashProps) {
   const { tasks, log, today } = props
   const [days, setDays] = useState(7)

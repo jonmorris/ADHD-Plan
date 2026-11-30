@@ -1,6 +1,7 @@
 import { get } from 'idb-keyval'
 import { useEffect, useState } from 'preact/hooks'
-import { Account, type Accent, type Theme } from './Account'
+import { Dashboard, Settings, type Accent, type Theme } from './Account'
+import { Analytics } from './Analytics'
 import { useBack } from './back'
 import { DEFAULT_BACKLOG, type Backlog } from './backlog'
 import type { DroppedGroups } from './Today'
@@ -15,12 +16,16 @@ import { usePersisted } from './store'
 import type { Log, Task } from './tasks'
 import { Today } from './Today'
 
-const TABS = { today: 'Today', playbook: 'Manage', account: 'Account' }
+// Focus is for doing, Plan for planning the day, Manage for the plans themselves and the app's settings
+const TABS = { focus: 'Focus', plan: 'Plan', manage: 'Manage' }
 
 export function App() {
-  const [tab, setTab] = useState<keyof typeof TABS>('today')
-  // Back from another tab returns to Today
-  useBack(tab !== 'today', () => setTab('today'))
+  const [tab, setTab] = useState<keyof typeof TABS>('focus')
+  // Back from another tab returns to Focus
+  useBack(tab !== 'focus', () => setTab('focus'))
+  // The full analytics page, opened from Manage's dashboard
+  const [analyticsOpen, setAnalyticsOpen] = useState(false)
+  useBack(analyticsOpen, () => setAnalyticsOpen(false))
   const [tasks, saveTasks] = usePersisted<Task[]>('tasks', [])
   const [log, saveLog] = usePersisted<Log>('log', {})
   // Notes pages from before Playbook pages were removed; kept so they stay in the backup
@@ -76,7 +81,7 @@ export function App() {
   if (!tasks || !log || !pages || !order || !groupOrder || !collapsed || !plans || !tracking || !reminders || !dismissed || !priorities || !theme || !focus || !doNext || !cashOuts || !backlog || !droppedGroups || !accent) return null
 
   function exportData() {
-    const blob = new Blob([JSON.stringify({ tasks, log, pages, plans, reminders, dismissed, priorities, doNext, cashOuts, order, groupOrder, droppedGroups }, null, 2)], { type: 'application/json' })
+    const blob = new Blob([JSON.stringify({ tasks, log, pages, plans, reminders, dismissed, priorities, doNext, cashOuts, order, groupOrder, droppedGroups, tracking, focus, backlog, collapsed, theme, accent }, null, 2)], { type: 'application/json' })
     const a = document.createElement('a')
     a.href = URL.createObjectURL(blob)
     a.download = `adhd-plan-${today}.json`
@@ -84,11 +89,15 @@ export function App() {
     URL.revokeObjectURL(a.href)
   }
 
+  const account = { tasks, plans, log, today, cashOuts, saveCashOuts, tracking, saveTracking, focus, saveFocus, theme, saveTheme, accent, saveAccent }
+
   return (
     <>
       <main>
-        {tab === 'today' && (
+        {(tab === 'focus' || tab === 'plan') && (
           <Today
+            key={tab}
+            view={tab}
             tasks={tasks}
             plans={plans}
             savePlans={savePlans}
@@ -117,8 +126,26 @@ export function App() {
             saveDroppedGroups={saveDroppedGroups}
           />
         )}
-        {tab === 'playbook' && (
+        {tab === 'manage' && analyticsOpen && (
+          <article class="page">
+            <div class="page-bar">
+              <button onClick={() => setAnalyticsOpen(false)}>‹ Manage</button>
+            </div>
+            <Analytics tasks={tasks} plans={plans} log={log} today={today} cashOuts={cashOuts} saveCashOuts={saveCashOuts} />
+          </article>
+        )}
+        {tab === 'manage' && !analyticsOpen && (
           <Playbook
+            top={<Dashboard {...account} onViewAll={() => (setAnalyticsOpen(true), window.scrollTo(0, 0))} />}
+            bottom={
+              <>
+                <Settings {...account} />
+                <button class="export" onClick={exportData}>
+                  Export backup
+                </button>
+                <p class="version">Version {__BUILD__}</p>
+              </>
+            }
             plans={plans}
             savePlans={savePlans}
             order={order}
@@ -129,32 +156,6 @@ export function App() {
             backlog={backlog}
             saveBacklog={saveBacklog}
             saveTasks={saveTasks} today={today} />
-        )}
-        {tab === 'account' && (
-          <Account
-            tasks={tasks}
-            plans={plans}
-            log={log}
-            today={today}
-            cashOuts={cashOuts}
-            saveCashOuts={saveCashOuts}
-            tracking={tracking}
-            saveTracking={saveTracking}
-            focus={focus}
-            saveFocus={saveFocus}
-            theme={theme}
-            saveTheme={saveTheme}
-            accent={accent}
-            saveAccent={saveAccent}
-          />
-        )}
-        {tab === 'account' && (
-          <>
-            <button class="export" onClick={exportData}>
-              Export backup
-            </button>
-            <p class="version">Version {__BUILD__}</p>
-          </>
         )}
       </main>
 
