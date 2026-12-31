@@ -28,14 +28,14 @@ describe('built-in plans', () => {
     expect(tasks.every((t) => t.repeat.kind === 'daily' && t.group === 'Morning routine')).toBe(true)
   })
 
-  it('ADHD protection has the Sunday planning tasks and the vices reminder', () => {
+  it('Focus and energy has the Sunday planning tasks and the vices reminder', () => {
     const plan = plans.find((p) => p.id === 'adhd-protection')!
     const tasks = enablePlan(plan, [], today)
     const sunday = tasks.filter((t) => t.repeat.kind === 'weekly' && t.repeat.days.join() === '0')
     expect(sunday.map((t) => t.title)).toEqual(['Time block the week', 'Weekly review', 'Check bills and finances', 'Meal prep'])
-    const vices = tasks.find((t) => t.title === 'ADHD Vices')!
+    const vices = tasks.find((t) => t.title === 'Vices to avoid')!
     expect(vices.repeat.kind).toBe('daily')
-    expect(vices.notes).toBe('No alcohol, no sugar, no scrolling, no dopamine')
+    expect(vices.notes).toBe('No alcohol, no sugar, no scrolling')
     expect(tasks.find((t) => t.title === "Close loops, don't open new loops")?.repeat.kind).toBe('daily')
     expect(tasks).toHaveLength(13)
   })

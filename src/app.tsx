@@ -1,8 +1,9 @@
-import { get } from 'idb-keyval'
+import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core'
 import { useEffect, useState } from 'preact/hooks'
 import { Dashboard, Settings, type Accent, type Theme } from './Account'
 import { Analytics } from './Analytics'
 import { useBack } from './back'
+import { exportBackup, parseBackup, restoreBackup } from './backup'
 import { DEFAULT_BACKLOG, type Backlog } from './backlog'
 import type { DroppedGroups } from './Today'
 import { toDateKey } from './dates'
@@ -12,7 +13,7 @@ import { onboardingPlan } from './onboarding'
 import { adoptIntoPlans, enablePlan, seedPlans, type Plan } from './plans'
 import type { DoNext, Focus, Priorities } from './priorities'
 import type { Dismissed, Reminder } from './reminders'
-import { usePersisted } from './store'
+import { load, usePersisted } from './store'
 import type { Log, Task } from './tasks'
 import { Today } from './Today'
 
@@ -33,7 +34,13 @@ export function App() {
   const [order, saveOrder] = usePersisted<string[]>('order', [])
   const [groupOrder, saveGroupOrder] = usePersisted<string[]>('groupOrder', [])
   const [collapsed, saveCollapsed] = usePersisted<string[]>('collapsed', [])
-  const today = toDateKey(new Date())
+  const [today, setToday] = useState(() => toDateKey(new Date()))
+  // The app can stay open in the background overnight, so check the date when it's brought back
+  useEffect(() => {
+    const update = () => setToday(toDateKey(new Date()))
+    document.addEventListener('visibilitychange', update)
+    return () => document.removeEventListener('visibilitychange', update)
+  }, [])
   // The built-in plans, until the user's own copies are saved
   const [plans, savePlans] = usePersisted<Plan[]>('plans', seedPlans(today))
   const [tracking, saveTracking] = usePersisted<Tracking>('tracking', 'count')
@@ -49,6 +56,11 @@ export function App() {
   useEffect(() => {
     if (theme === 'system' || !theme) delete document.documentElement.dataset.theme
     else document.documentElement.dataset.theme = theme
+    // Keep the clock and battery icons readable over the picked theme
+    if (Capacitor.isNativePlatform()) {
+      const style = theme === 'light' ? SystemBarsStyle.Light : theme === 'dark' ? SystemBarsStyle.Dark : SystemBarsStyle.Default
+      SystemBars.setStyle({ style })
+    }
   }, [theme])
   const [accent, saveAccent] = usePersisted<Accent>('accent', 'blue')
   useEffect(() => {
@@ -59,7 +71,7 @@ export function App() {
   // app whose plans were never saved (they've been seeing them all along); saving makes that stick.
   useEffect(() => {
     if (!tasks || !log || !reminders) return
-    get('plans').then((saved) => {
+    load('plans').then((saved) => {
       if (saved !== undefined) return
       const inUse = tasks.length > 0 || Object.keys(log).length > 0 || reminders.length > 0
       if (inUse) return savePlans(seedPlans(today))
@@ -80,13 +92,16 @@ export function App() {
 
   if (!tasks || !log || !pages || !order || !groupOrder || !collapsed || !plans || !tracking || !reminders || !dismissed || !priorities || !theme || !focus || !doNext || !cashOuts || !backlog || !droppedGroups || !accent) return null
 
-  function exportData() {
-    const blob = new Blob([JSON.stringify({ tasks, log, pages, plans, reminders, dismissed, priorities, doNext, cashOuts, order, groupOrder, droppedGroups, tracking, focus, backlog, collapsed, theme, accent }, null, 2)], { type: 'application/json' })
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(blob)
-    a.download = `adhd-plan-${today}.json`
-    a.click()
-    URL.revokeObjectURL(a.href)
+  async function importData(e: Event) {
+    const input = e.currentTarget as HTMLInputElement
+    const file = input.files?.[0]
+    if (!file) return
+    const backup = parseBackup(await file.text())
+    input.value = '' // so picking the same file again still counts as a change
+    if (!backup) return alert("That file isn't a backup from this app.")
+    if (!confirm('Replace everything in the app with this backup?')) return
+    await restoreBackup(backup)
+    location.reload()
   }
 
   const account = { tasks, plans, log, today, cashOuts, saveCashOuts, tracking, saveTracking, focus, saveFocus, theme, saveTheme, accent, saveAccent }
@@ -96,7 +111,7 @@ export function App() {
       <main>
         {(tab === 'focus' || tab === 'plan') && (
           <Today
-            key={tab}
+            key={`${tab} ${today}`}
             view={tab}
             tasks={tasks}
             plans={plans}
@@ -140,9 +155,15 @@ export function App() {
             bottom={
               <>
                 <Settings {...account} />
-                <button class="export" onClick={exportData}>
-                  Export backup
-                </button>
+                <div class="backup">
+                  <button onClick={() => exportBackup({ tasks, log, pages, plans, reminders, dismissed, priorities, doNext, cashOuts, order, groupOrder, droppedGroups, tracking, focus, backlog, collapsed, theme, accent }, today)}>
+                    Export backup
+                  </button>
+                  <label class="button">
+                    Import backup
+                    <input type="file" accept=".json,application/json" onChange={importData} />
+                  </label>
+                </div>
                 <p class="version">Version {__BUILD__}</p>
               </>
             }
