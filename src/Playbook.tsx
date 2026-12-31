@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks'
 import { useBack } from './back'
-import { BacklogPage } from './Backlog'
+import { BacklogPage } from './BacklogPage'
 import { inBacklog, type Backlog } from './backlog'
 import type { Tracking } from './money'
 import { MoveButtons } from './MoveButtons'

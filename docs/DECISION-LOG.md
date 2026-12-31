@@ -1,6 +1,6 @@
 # Decision log
 
-A dated index of the decisions made on ADHD Plan, one line each. It is a pointer, not a second source of
+A dated index of the decisions made on Tasks (ADHD Plan until 31 December 2026), one line each. It is a pointer, not a second source of
 truth: each row's **Ref** names the file and section where the reasoning lives. That is mostly:
 
 - [DECISIONS.md](DECISIONS.md): the why behind decisions, one section each

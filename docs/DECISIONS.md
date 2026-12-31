@@ -114,3 +114,22 @@ or Reorder there, and a task becomes a priority by holding it in Plan. Plan is t
 nothing was taken away. Account folded into Manage: the dashboard on top, then the Backlog and plans, then
 settings, Export backup and the version. Export backup now includes the settings (tracking, focus, backlog,
 collapsed groups, theme, accent), so a backup describes the whole app.
+
+## Native apps from the same code
+
+The owner asked for a native app on Android and iPhone (31 December). Capacitor wraps the existing Preact
+app in a real app project for each (`android/`, `ios/`), rather than rewriting it in React Native or in
+Kotlin and Swift: the screens and their tested logic carry over, and one codebase serves both phones and the
+web app. The native apps keep their data in the platform's own app storage, because a phone can clear a web
+view's IndexedDB when space runs low. The web app stays up. **Import backup**, new in Manage, is how data
+moves from it to the native app: the two can't see each other's storage.
+
+`npm run build:native` builds the app and copies it into both projects; open them in Android Studio or Xcode
+to run them. CI builds both, and keeps an installable Android build on each run.
+
+## Tasks, a general task manager
+
+The owner asked for the ADHD framing to go (31 December), so the app is now called Tasks. The one built-in
+plan written around ADHD is now Focus and energy, with its tasks reworded. Its id, and the web app's install
+id, keep the old name because saved data and existing installs point to them; neither is ever shown. Plans
+already saved on a device are the user's own and aren't renamed. Earlier entries in these docs keep the old name.

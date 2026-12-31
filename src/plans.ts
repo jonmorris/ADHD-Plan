@@ -62,17 +62,17 @@ export const PLANS: BuiltInPlan[] = [
 - [ ] No phone — Daily`,
   },
   {
-    id: 'adhd-protection',
-    title: 'ADHD protection',
-    summary: 'Guard rails for focus and energy: Sunday planning, daily habits that protect sleep and attention, and a reminder of the vices to avoid.',
+    id: 'adhd-protection', // from before the rename; tasks already on people's lists point to it
+    title: 'Focus and energy',
+    summary: 'Guard rails for your week: Sunday planning, daily habits that protect sleep and attention, and a reminder of the vices to avoid.',
     tips: [],
     body: `- [ ] Time block the week — Weekly on Sun
 - [ ] Weekly review — Weekly on Sun
     Notes: clear inboxes, check the calendar, carry over loose ends
 - [ ] Check bills and finances — Weekly on Sun
 - [ ] Meal prep — Weekly on Sun
-- [ ] ADHD Vices — Daily
-    Notes: No alcohol, no sugar, no scrolling, no dopamine
+- [ ] Vices to avoid — Daily
+    Notes: No alcohol, no sugar, no scrolling
 - [ ] Close loops, don't open new loops — Daily
 - [ ] Plan tomorrow's top 3 — Daily
 - [ ] Brain dump — Daily

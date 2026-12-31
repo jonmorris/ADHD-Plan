@@ -1,6 +1,6 @@
-# Case study: ADHD Plan
+# Case study: Tasks
 
-A running, modular case study of ADHD Plan, a phone-first planning app for daily tasks, routines and
+A running, modular case study of Tasks (called ADHD Plan until 31 December 2026), a phone-first planning app for daily tasks, routines and
 projects, built for [[who it's for: the owner, or a wider audience]]. It is a repo-only record, never built
 or shipped. Facts and dates come from [DECISION-LOG.md](DECISION-LOG.md) and the reasoning from
 [DECISIONS.md](DECISIONS.md). This file is where they become a story.
@@ -29,7 +29,7 @@ or shipped. Facts and dates come from [DECISION-LOG.md](DECISION-LOG.md) and the
 
 *Core. Evidence: [ ] app icon and Today screen on a phone; [ ] one-line timeline graphic.*
 
-- **What:** ADHD Plan, an installable web app (PWA) for the day's tasks, routines ("plans"), reminders and
+- **What:** Tasks, an app for Android, iPhone and the web for the day's tasks, routines ("plans"), reminders and
   priorities, with an optional dollars mode that turns done tasks into a reward balance.
 - **Role:** [[your role: e.g. product owner, designer, developer]].
 - **Timeline:** first commit 22 October 2026; 69 pull requests merged by 19 November 2026, in bursts
@@ -170,7 +170,7 @@ daily use]].*
 
 [[What you'd do differently.]]
 
-[[What you learned about designing for ADHD, or for yourself.]]
+[[What you learned about designing for focus, or for yourself.]]
 
 ## 12. Working with an AI collaborator
 
@@ -193,3 +193,4 @@ stood in for checking on the device.
 | 2026-11-22 | 6. Focus | Backlog limit for your own one-off tasks |
 | 2026-11-23 | 4. Plans | Ticked project tasks clear the next day |
 | 2026-11-30 | 6. Focus | Focus, Plan and Manage tabs |
+| 2026-12-31 | 1. Overview | Renamed Tasks; native Android and iPhone apps |

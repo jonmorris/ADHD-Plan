@@ -1,3 +1,5 @@
+import { App as NativeApp } from '@capacitor/app'
+import { Capacitor } from '@capacitor/core'
 import { render } from 'preact'
 import { registerSW } from 'virtual:pwa-register'
 import './index.css'
@@ -16,5 +18,13 @@ registerSW({
     })
   },
 })
+
+// Android's back button steps back through the open layers (see back.ts), then leaves the app
+if (Capacitor.getPlatform() === 'android') {
+  NativeApp.addListener('backButton', ({ canGoBack }) => {
+    if (canGoBack) history.back()
+    else NativeApp.minimizeApp()
+  })
+}
 
 render(<App />, document.getElementById('app')!)

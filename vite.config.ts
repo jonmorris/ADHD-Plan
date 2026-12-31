@@ -3,9 +3,9 @@ import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
-export default defineConfig({
-  // Served from https://jonmorris.github.io/ADHD-Plan/
-  base: '/ADHD-Plan/',
+export default defineConfig(({ mode }) => ({
+  // The web app is served from https://jonmorris.github.io/ADHD-Plan/, the native apps from their own files
+  base: mode === 'native' ? '/' : '/ADHD-Plan/',
   // Shown at the bottom of the app, to tell which version a phone is running
   define: {
     __BUILD__: JSON.stringify(
@@ -15,14 +15,17 @@ export default defineConfig({
   plugins: [
     preact(),
     VitePWA({
+      // The native apps ship their files, so a service worker would only serve stale ones
+      disable: mode === 'native',
       registerType: 'autoUpdate',
       // Precache the bundled font too, so the app looks right offline
       workbox: { globPatterns: ['**/*.{js,css,html,png,svg,woff2}'] },
       manifest: {
-        // A fresh id makes Chrome treat this as a new app, so phones holding a stale install can install again
+        // A fresh id makes Chrome treat this as a new app, so phones holding a stale install can install again.
+        // Predates the rename to Tasks; changing it would orphan existing installs
         id: 'adhd-plan',
-        name: 'ADHD Plan',
-        short_name: 'ADHD Plan',
+        name: 'Tasks',
+        short_name: 'Tasks',
         start_url: '.',
         display: 'standalone',
         background_color: '#121212',
@@ -34,4 +37,4 @@ export default defineConfig({
       },
     }),
   ],
-})
+}))
